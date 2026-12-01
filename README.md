@@ -1,6 +1,6 @@
 # Multimodal Sentiment Analysis: An Empirical Investigation of Fusion, Robustness and Efficiency
 
-DSC 501 CEDS course project · M.Tech Data Science · SRM University-AP · November 2026  
+DSC 501 CEDS course project · M.Tech Data Science · SRM University-AP · November–December 2026  
 Author: Kothapalli Amareswar Rao · Guide: Dr. M. Krishna Siva Prasad, Department of Computer Science and Engineering
 
 This repository contains the notebooks, saved statistical results and reproduction instructions for a
@@ -19,7 +19,9 @@ EMO-FAR end to end (its linked Amazon dataset is binary and text-only, which doe
 | Conventional cleaning vs minimally processed text | minimal text higher on Amazon +8.13, Flipkart +4.68, Yelp +3.46, IMDB +1.39 | Supported ×4 (Holm p ≤ .001) |
 | ECCM cue-based preprocessing vs minimal text | −0.14, +0.60, −0.11, −0.12 | Bounded ×3 (CI within ±1 pp; not an equivalence test), inconclusive ×1 |
 | Modality dropout on the RMSR adaptation (MOSEI, mean of 7 input combinations) | +2.84 [+1.17, +4.33] | Supported on MOSEI; MOSI same direction, not confirmed |
+| Why not confirmed on MOSI (NB12 retraining) | MOSEI with MOSI-sized training (1,284 clips) +1.61 [+0.71, +2.66]; MOSI with epoch chosen on all 7 combinations +1.44 [−1.21, +4.33]; MOSI text hidden 60% +2.27 [−0.12, +4.34]; a 31-video test set detects the MOSEI effect in 29.6% of 500 draws | Training size alone does not explain it (supported, Holm p .0008); selection and exposure not supported (inconclusive); MOSI test set under-powered |
 | Eq. 15 alignment loss on the RMSR adaptation (MOSEI) | −6.97 [−8.25, −5.92] | Supported harm on MOSEI; MOSI opposite direction |
+| Does Eq. 15 cause the harm? (NB12: λ₁ 0.1 / 0.3 / 1.0 × modality dropout) | no dropout −3.63 / −6.97 / −9.25; with dropout −0.69 / −1.21 / −1.84; interaction +5.76 (λ₁ 0.3), +7.41 (λ₁ 1.0) | Causal, dose-dependent harm only without text (Holm p .0016); dropout removes about 80% of it although the alignment (cosine ≈ 0.96) is unchanged |
 | Eight other single architectural changes | — | No supported effect |
 | Re-fitted classifier head on frozen features, MOSI, text missing | audio+video +6.58 [+3.41, +10.30]; video +3.59 [+0.45, +6.71] | A+V supported (post-hoc Holm p .004); video nominal only (Holm p .238) |
 | Photo fusion vs text only (Amazon) | +0.06 [−0.74, +0.89]; +71% parameters, +44% latency | Bounded; cost measured |
@@ -33,7 +35,7 @@ and `INDEX.md`). Evidence labels are defined in `docs/methodology.md`.
 
 ```
 notebooks/            the executed Colab notebooks, unchanged (outputs kept as run evidence)
-  NB01 … NB11, NB08b  one folder per notebook; *_v1 files are superseded first versions
+  NB01 … NB12, NB08b  one folder per notebook; *_v1 files are superseded first versions
 results/
   statistical_tests/  saved test tables copied from the experiment folders (byte-checked, see MANIFEST.md5)
   final_v11/          Notebook 11 outputs: figures (PDF + 300-dpi PNG), tables (CSV + LaTeX), records, INDEX
@@ -49,8 +51,8 @@ requirements.txt      package versions recorded by the runs
 Full instructions: `docs/reproducibility.md`. In short:
 
 1. **Data** (not included; see `docs/dataset_access.md`): place the files under `MyDrive/datasets/` exactly as listed.
-2. **Run order** (Google Colab, Drive mounted): NB02v2 → NB03 → NB04 → NB05 → NB06 → NB07 → NB08 → NB08b → NB09 → NB10 → NB11.
-   NB02v2–NB08b run on CPU (4 threads); NB09 and NB10 need a GPU (runs used an NVIDIA L4); NB11 runs on CPU.
+2. **Run order** (Google Colab, Drive mounted): NB02v2 → NB03 → NB04 → NB05 → NB06 → NB07 → NB08 → NB08b → NB09 → NB10 → NB11 → NB12.
+   NB02v2–NB08b and NB12 run on CPU (4 threads); NB09 and NB10 need a GPU (runs used an NVIDIA L4); NB11 runs on CPU.
    Each notebook writes to its own folder under `MyDrive/emofar_results/` and reads earlier folders read-only.
 3. **Seeds**: 42, 43, 44 everywhere. CPU thread count changes the last digits of the fusion results
    (see `docs/reproducibility.md`), so use 4 threads to match the saved numbers.
@@ -70,3 +72,15 @@ other paths, change the path constants in the first code cell of each notebook.
 - An older Eq. 15 check folder (`eq15_check1_before…`) exists in the results Drive; only `v8_ablations/eq15_check` is used.
 - Amazon and text-dataset prediction files store no sample identifiers; their order relies on saved row order and exact
   score recomputation (see `docs/limitations.md`).
+
+## AI assistance
+
+The notebook code in this repository was written with the help of an AI assistant (Claude, Anthropic). Every notebook
+was run on Google Colab and its outputs were checked; all reported numbers come from the saved outputs of those runs.
+
+## Citation
+
+Kothapalli, A. R., Prasad, M. K. S. (2026). *Multimodal Sentiment Analysis: An Empirical Investigation of Fusion,
+Robustness and Efficiency*. DSC 501 CEDS course project, SRM University-AP.
+
+Please also cite the base paper above and the datasets as listed in `references/references.bib`.

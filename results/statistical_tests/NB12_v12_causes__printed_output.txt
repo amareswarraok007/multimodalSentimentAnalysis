@@ -1,0 +1,288 @@
+Printed output of the real Notebook 12 run (EMO_FAR_12_Testing_the_Causes.ipynb), Colab CPU, started 2026-12-01 02:32:58 UTC.
+Copied verbatim from the executed notebook; nothing edited.
+
+----- code cell 1 -----
+Mounted at /content/drive
+----- code cell 3 -----
+{
+ "python": "3.13.18",
+ "torch": "2.14.1+cpu",
+ "numpy": "2.4.6",
+ "sklearn": "1.6.1",
+ "cpu": "AMD EPYC 7B12",
+ "torch_threads": 4,
+ "os": "Linux-6.6.159+-x86_64-with-glibc2.39",
+ "started_utc": "2026-12-01 02:32:58"
+}
+Training settings: {'D_MODEL': 128, 'EPOCHS': 30, 'PATIENCE': 6, 'BATCH_SIZE': 64, 'LR': 0.0005, 'MOD_DROPOUT': 0.3, 'threads': 4} | seeds [42, 43, 44] | lambdas [0.0, 0.1, 0.3, 1.0] | subsample sizes [1284, 4082]
+----- code cell 5 -----
+MOSI : 11 configurations x 3 seeds
+MOSEI : 14 configurations x 3 seeds
+----- code cell 17 -----
+=== MOSI ===
+Loaded in 5s
+Feature sizes: {'text': 768, 'audio': 5, 'vision': 20}
+train:  1,284 clips | negative 552 / neutral 53 / positive 679
+valid:    229 clips | negative 92 / neutral 13 / positive 124
+test :    686 clips | negative 379 / neutral 30 / positive 277
+
+Training: 33 trainings planned, 33 still to do.
+  [1/33] E1_l0_d0 seed 42: trained in 5s, 10 epochs | 1284 training clips | valid score 0.5311 | elapsed 6 s | about 3 min left
+  [2/33] E1_l0_d0.3 seed 42: trained in 2s, 14 epochs | 1284 training clips | valid score 0.5285 | elapsed 9 s | about 2 min left
+  [3/33] E1_l0.1_d0 seed 42: trained in 2s, 10 epochs | 1284 training clips | valid score 0.5313 | align term 1.046 | elapsed 12 s | about 2 min left
+  [4/33] E1_l0.1_d0.3 seed 42: trained in 2s, 14 epochs | 1284 training clips | valid score 0.5296 | align term 0.527 | elapsed 15 s | about 86 s left
+  [5/33] E1_l0.3_d0 seed 42: trained in 2s, 10 epochs | 1284 training clips | valid score 0.5318 | align term 0.859 | elapsed 17 s | about 76 s left
+  [6/33] E1_l0.3_d0.3 seed 42: trained in 2s, 13 epochs | 1284 training clips | valid score 0.5232 | align term 0.423 | elapsed 20 s | about 71 s left
+  [7/33] E1_l1_d0 seed 42: trained in 2s, 10 epochs | 1284 training clips | valid score 0.5318 | align term 0.698 | elapsed 23 s | about 65 s left
+  [8/33] E1_l1_d0.3 seed 42: trained in 5s, 27 epochs | 1284 training clips | valid score 0.5667 | align term 0.148 | elapsed 28 s | about 69 s left
+  [9/33] E1_l0_d0 seed 43: trained in 2s, 11 epochs | 1284 training clips | valid score 0.5442 | elapsed 30 s | about 63 s left
+  [10/33] E1_l0_d0.3 seed 43: trained in 4s, 24 epochs | 1284 training clips | valid score 0.5815 | elapsed 35 s | about 63 s left
+  [11/33] E1_l0.1_d0 seed 43: trained in 2s, 11 epochs | 1284 training clips | valid score 0.5506 | align term 1.036 | elapsed 37 s | about 59 s left
+  [12/33] E1_l0.1_d0.3 seed 43: trained in 4s, 24 epochs | 1284 training clips | valid score 0.5808 | align term 0.482 | elapsed 42 s | about 58 s left
+  [13/33] E1_l0.3_d0 seed 43: trained in 4s, 27 epochs | 1284 training clips | valid score 0.5777 | align term 0.456 | elapsed 47 s | about 58 s left
+  [14/33] E1_l0.3_d0.3 seed 43: trained in 3s, 20 epochs | 1284 training clips | valid score 0.5671 | align term 0.381 | elapsed 51 s | about 56 s left
+  [15/33] E1_l1_d0 seed 43: trained in 4s, 24 epochs | 1284 training clips | valid score 0.5765 | align term 0.243 | elapsed 56 s | about 54 s left
+  [16/33] E1_l1_d0.3 seed 43: trained in 4s, 24 epochs | 1284 training clips | valid score 0.5646 | align term 0.185 | elapsed 60 s | about 52 s left
+  [17/33] E1_l0_d0 seed 44: trained in 4s, 30 epochs | 1284 training clips | valid score 0.5690 | elapsed 65 s | about 50 s left
+  [18/33] E1_l0_d0.3 seed 44: trained in 2s, 14 epochs | 1284 training clips | valid score 0.5400 | elapsed 68 s | about 46 s left
+  [19/33] E1_l0.1_d0 seed 44: trained in 5s, 30 epochs | 1284 training clips | valid score 0.5699 | align term 0.702 | elapsed 74 s | about 44 s left
+  [20/33] E1_l0.1_d0.3 seed 44: trained in 2s, 14 epochs | 1284 training clips | valid score 0.5429 | align term 0.544 | elapsed 77 s | about 41 s left
+  [21/33] E1_l0.3_d0 seed 44: trained in 5s, 30 epochs | 1284 training clips | valid score 0.5696 | align term 0.364 | elapsed 82 s | about 39 s left
+  [22/33] E1_l0.3_d0.3 seed 44: trained in 2s, 12 epochs | 1284 training clips | valid score 0.5500 | align term 0.408 | elapsed 85 s | about 35 s left
+  [23/33] E1_l1_d0 seed 44: trained in 2s, 12 epochs | 1284 training clips | valid score 0.5491 | align term 0.595 | elapsed 88 s | about 31 s left
+  [24/33] E1_l1_d0.3 seed 44: trained in 3s, 18 epochs | 1284 training clips | valid score 0.5492 | align term 0.235 | elapsed 2 min | about 28 s left
+  [25/33] E2_sel7_d0 seed 42: trained in 2s, 10 epochs | 1284 training clips | valid score 0.4304 | elapsed 2 min | about 25 s left
+  [26/33] E2_sel7_d0.3 seed 42: trained in 3s, 11 epochs | 1284 training clips | valid score 0.4423 | elapsed 2 min | about 22 s left
+  [27/33] E2_text0.6 seed 42: trained in 2s, 17 epochs | 1284 training clips | valid score 0.5554 | elapsed 2 min | about 18 s left
+  [28/33] E2_sel7_d0 seed 43: trained in 3s, 13 epochs | 1284 training clips | valid score 0.4243 | elapsed 2 min | about 15 s left
+  [29/33] E2_sel7_d0.3 seed 43: trained in 7s, 30 epochs | 1284 training clips | valid score 0.4643 | elapsed 2 min | about 13 s left
+  [30/33] E2_text0.6 seed 43: trained in 3s, 21 epochs | 1284 training clips | valid score 0.5603 | elapsed 2 min | about 10 s left
+  [31/33] E2_sel7_d0 seed 44: trained in 6s, 24 epochs | 1284 training clips | valid score 0.4341 | elapsed 2 min | about 7 s left
+  [32/33] E2_sel7_d0.3 seed 44: trained in 3s, 14 epochs | 1284 training clips | valid score 0.4479 | elapsed 2 min | about 3 s left
+  [33/33] E2_text0.6 seed 44: trained in 3s, 24 epochs | 1284 training clips | valid score 0.5447 | elapsed 2 min
+
+Reproducibility check: retrained M2 / A0 / A2 vs the Notebook 8 checkpoints
+       run notebook8_model  seed  bit_identical  max_abs_diff note
+  E1_l0_d0              M2    42          False  6.612390e-07     
+  E1_l0_d0              M2    43          False  1.421198e-06     
+  E1_l0_d0              M2    44          False  1.611188e-07     
+E1_l0.3_d0              A0    42          False  1.937151e-07     
+E1_l0.3_d0              A0    43          False  4.341127e-07     
+E1_l0.3_d0              A0    44          False  2.533197e-07     
+E1_l0_d0.3              A2    42          False  4.796311e-07     
+E1_l0_d0.3              A2    43          False  4.917383e-07     
+E1_l0_d0.3              A2    44          False  4.600734e-07     
+  M2 EMO-FAR RMSR (as written)           seed 42: best valid macro-F1 = 0.5311  (stopped after epoch 10)
+  Some weights differ from Notebook 8. v2's own train() gives the same weights as this notebook's trainer: True -> the code is identical; the Colab environment (library versions) changed. All comparisons below are made inside this notebook, so they remain valid.
+
+MOSI finished in 2 min.
+----- code cell 19 -----
+=== MOSEI ===
+Loaded in 41s
+Feature sizes: {'text': 768, 'audio': 74, 'vision': 35}
+train: 16,326 clips | negative 4,738 / neutral 3,540 / positive 8,048
+valid:  1,871 clips | negative 506 / neutral 433 / positive 932
+test :  4,659 clips | negative 1,350 / neutral 1,025 / positive 2,284
+
+Training: 42 trainings planned, 42 still to do.
+  [1/42] E1_l0_d0 seed 42: trained in 16s, 9 epochs | 16326 training clips | valid score 0.6181 | elapsed 19 s | about 11 min left
+  [2/42] E1_l0_d0.3 seed 42: trained in 18s, 11 epochs | 16326 training clips | valid score 0.6205 | elapsed 41 s | about 11 min left
+  [3/42] E1_l0.1_d0 seed 42: trained in 17s, 9 epochs | 16326 training clips | valid score 0.6258 | align term 0.134 | elapsed 61 s | about 11 min left
+  [4/42] E1_l0.1_d0.3 seed 42: trained in 30s, 15 epochs | 16326 training clips | valid score 0.6196 | align term 0.083 | elapsed 2 min | about 13 min left
+  [5/42] E1_l0.3_d0 seed 42: trained in 25s, 12 epochs | 16326 training clips | valid score 0.6270 | align term 0.045 | elapsed 2 min | about 13 min left
+  [6/42] E1_l0.3_d0.3 seed 42: trained in 36s, 18 epochs | 16326 training clips | valid score 0.6217 | align term 0.031 | elapsed 3 min | about 14 min left
+  [7/42] E1_l1_d0 seed 42: trained in 24s, 12 epochs | 16326 training clips | valid score 0.6289 | align term 0.017 | elapsed 3 min | about 14 min left
+  [8/42] E1_l1_d0.3 seed 42: trained in 36s, 18 epochs | 16326 training clips | valid score 0.6230 | align term 0.013 | elapsed 4 min | about 14 min left
+  [9/42] E1_l0_d0 seed 43: trained in 12s, 7 epochs | 16326 training clips | valid score 0.6095 | elapsed 4 min | about 13 min left
+  [10/42] E1_l0_d0.3 seed 43: trained in 31s, 17 epochs | 16326 training clips | valid score 0.6179 | elapsed 5 min | about 13 min left
+  [11/42] E1_l0.1_d0 seed 43: trained in 33s, 16 epochs | 16326 training clips | valid score 0.6178 | align term 0.091 | elapsed 5 min | about 13 min left
+  [12/42] E1_l0.1_d0.3 seed 43: trained in 44s, 22 epochs | 16326 training clips | valid score 0.6205 | align term 0.062 | elapsed 6 min | about 13 min left
+  [13/42] E1_l0.3_d0 seed 43: trained in 18s, 9 epochs | 16326 training clips | valid score 0.6140 | align term 0.055 | elapsed 6 min | about 13 min left
+  [14/42] E1_l0.3_d0.3 seed 43: trained in 54s, 27 epochs | 16326 training clips | valid score 0.6178 | align term 0.023 | elapsed 7 min | about 13 min left
+  [15/42] E1_l1_d0 seed 43: trained in 24s, 12 epochs | 16326 training clips | valid score 0.6172 | align term 0.017 | elapsed 8 min | about 13 min left
+  [16/42] E1_l1_d0.3 seed 43: trained in 43s, 22 epochs | 16326 training clips | valid score 0.6179 | align term 0.010 | elapsed 9 min | about 13 min left
+  [17/42] E1_l0_d0 seed 44: trained in 18s, 10 epochs | 16326 training clips | valid score 0.6209 | elapsed 9 min | about 12 min left
+  [18/42] E1_l0_d0.3 seed 44: trained in 23s, 13 epochs | 16326 training clips | valid score 0.6136 | elapsed 9 min | about 11 min left
+  [19/42] E1_l0.1_d0 seed 44: trained in 20s, 10 epochs | 16326 training clips | valid score 0.6268 | align term 0.122 | elapsed 10 min | about 11 min left
+  [20/42] E1_l0.1_d0.3 seed 44: trained in 26s, 13 epochs | 16326 training clips | valid score 0.6225 | align term 0.096 | elapsed 10 min | about 10 min left
+  [21/42] E1_l0.3_d0 seed 44: trained in 20s, 10 epochs | 16326 training clips | valid score 0.6208 | align term 0.051 | elapsed 11 min | about 9 min left
+  [22/42] E1_l0.3_d0.3 seed 44: trained in 26s, 13 epochs | 16326 training clips | valid score 0.6196 | align term 0.038 | elapsed 11 min | about 9 min left
+  [23/42] E1_l1_d0 seed 44: trained in 20s, 10 epochs | 16326 training clips | valid score 0.6192 | align term 0.019 | elapsed 11 min | about 8 min left
+  [24/42] E1_l1_d0.3 seed 44: trained in 30s, 15 epochs | 16326 training clips | valid score 0.6217 | align term 0.015 | elapsed 12 min | about 8 min left
+  [25/42] E2_sel7_d0 seed 42: trained in 22s, 10 epochs | 16326 training clips | valid score 0.4881 | elapsed 12 min | about 8 min left
+  [26/42] E2_sel7_d0.3 seed 42: trained in 45s, 20 epochs | 16326 training clips | valid score 0.5238 | elapsed 13 min | about 7 min left
+  [27/42] E2_n1284_d0 seed 42: trained in 4s, 17 epochs | 1284 training clips | valid score 0.5804 | elapsed 13 min | about 7 min left
+  [28/42] E2_n1284_d0.3 seed 42: trained in 4s, 16 epochs | 1284 training clips | valid score 0.5796 | elapsed 13 min | about 6 min left
+  [29/42] E2_n4082_d0 seed 42: trained in 6s, 11 epochs | 4082 training clips | valid score 0.6093 | elapsed 13 min | about 5 min left
+  [30/42] E2_n4082_d0.3 seed 42: trained in 7s, 13 epochs | 4082 training clips | valid score 0.6086 | elapsed 14 min | about 5 min left
+  [31/42] E2_sel7_d0 seed 43: trained in 16s, 7 epochs | 16326 training clips | valid score 0.5087 | elapsed 14 min | about 4 min left
+  [32/42] E2_sel7_d0.3 seed 43: trained in 23s, 10 epochs | 16326 training clips | valid score 0.5202 | elapsed 14 min | about 4 min left
+  [33/42] E2_n1284_d0 seed 43: trained in 3s, 15 epochs | 1284 training clips | valid score 0.5792 | elapsed 14 min | about 4 min left
+  [34/42] E2_n1284_d0.3 seed 43: trained in 4s, 16 epochs | 1284 training clips | valid score 0.5909 | elapsed 15 min | about 3 min left
+  [35/42] E2_n4082_d0 seed 43: trained in 6s, 11 epochs | 4082 training clips | valid score 0.6047 | elapsed 15 min | about 3 min left
+  [36/42] E2_n4082_d0.3 seed 43: trained in 6s, 11 epochs | 4082 training clips | valid score 0.6012 | elapsed 15 min | about 2 min left
+  [37/42] E2_sel7_d0 seed 44: trained in 42s, 18 epochs | 16326 training clips | valid score 0.5008 | elapsed 16 min | about 2 min left
+  [38/42] E2_sel7_d0.3 seed 44: trained in 43s, 19 epochs | 16326 training clips | valid score 0.5220 | elapsed 16 min | about 2 min left
+  [39/42] E2_n1284_d0 seed 44: trained in 4s, 16 epochs | 1284 training clips | valid score 0.5931 | elapsed 16 min | about 68 s left
+  [40/42] E2_n1284_d0.3 seed 44: trained in 5s, 20 epochs | 1284 training clips | valid score 0.5906 | elapsed 16 min | about 44 s left
+  [41/42] E2_n4082_d0 seed 44: trained in 5s, 10 epochs | 4082 training clips | valid score 0.6076 | elapsed 17 min | about 22 s left
+  [42/42] E2_n4082_d0.3 seed 44: trained in 6s, 11 epochs | 4082 training clips | valid score 0.6068 | elapsed 17 min
+
+Reproducibility check: retrained M2 / A0 / A2 vs the Notebook 8 checkpoints
+       run notebook8_model  seed  bit_identical  max_abs_diff note
+  E1_l0_d0              M2    42          False  1.974404e-06     
+  E1_l0_d0              M2    43          False  1.050532e-06     
+  E1_l0_d0              M2    44          False  5.457550e-07     
+E1_l0.3_d0              A0    42          False  2.831221e-07     
+E1_l0.3_d0              A0    43          False  4.246831e-07     
+E1_l0.3_d0              A0    44          False  6.109476e-07     
+E1_l0_d0.3              A2    42          False  5.420297e-07     
+E1_l0_d0.3              A2    43          False  1.097098e-06     
+E1_l0_d0.3              A2    44          False  1.044944e-06     
+  M2 EMO-FAR RMSR (as written)           seed 42: best valid macro-F1 = 0.6181  (stopped after epoch 9)
+  Some weights differ from Notebook 8. v2's own train() gives the same weights as this notebook's trainer: True -> the code is identical; the Colab environment (library versions) changed. All comparisons below are made inside this notebook, so they remain valid.
+
+MOSEI finished in 18 min.
+----- code cell 25 -----
+
+MOSEI: test macro-F1 (%, mean of 3 seeds)
+condition          T      A      V    A+V    T+A    T+V  T+A+V  no-text     P2
+run                                                                           
+E1_l0.1_d0     62.07  20.81  26.23  27.78  62.19  62.48  62.87    24.94  46.35
+E1_l0.1_d0.3   61.55  38.11  37.34  41.14  62.22  62.24  62.29    38.86  52.13
+E1_l0.3_d0     61.58  13.25  18.86  21.23  61.82  62.07  62.20    17.78  43.00
+E1_l0.3_d0.3   61.26  36.90  36.31  40.43  61.79  62.00  62.54    37.88  51.60
+E1_l0_d0       61.65  31.62  34.08  36.05  61.78  62.35  62.27    33.92  49.97
+E1_l0_d0.3     61.66  39.59  39.15  41.89  62.19  62.56  62.66    40.21  52.81
+E1_l1_d0       61.63  12.04  12.06  12.11  62.21  62.38  62.64    12.07  40.72
+E1_l1_d0.3     61.63  34.17  35.45  38.91  61.99  62.16  62.54    36.18  50.98
+E2_n1284_d0    59.04  33.09  33.36  35.70  58.64  59.35  58.71    34.05  48.27
+E2_n1284_d0.3  59.45  37.39  36.06  38.60  58.93  59.62  59.12    37.35  49.88
+E2_n4082_d0    61.03  32.26  34.55  36.01  61.08  61.28  61.36    34.27  49.65
+E2_n4082_d0.3  61.15  38.42  38.53  40.05  61.24  61.09  61.17    39.00  51.66
+E2_sel7_d0     62.14  33.37  35.39  37.97  62.28  62.37  62.52    35.58  50.86
+E2_sel7_d0.3   62.13  39.88  39.77  42.26  62.42  62.73  62.77    40.63  53.14
+
+MOSI: test macro-F1 (%, mean of 3 seeds)
+condition         T      A      V    A+V    T+A    T+V  T+A+V  no-text     P2
+run                                                                          
+E1_l0.1_d0    53.78  32.14  34.78  35.37  55.15  54.19  53.09    34.10  45.50
+E1_l0.1_d0.3  55.50  33.44  35.32  35.86  56.32  55.44  55.47    34.88  46.76
+E1_l0.3_d0    56.48  27.76  31.27  32.15  55.74  54.59  54.55    30.39  44.65
+E1_l0.3_d0.3  54.42  35.72  34.33  35.66  54.09  53.03  53.57    35.24  45.83
+E1_l0_d0      53.79  28.20  32.99  33.70  54.71  53.70  53.50    31.63  44.37
+E1_l0_d0.3    55.56  31.06  34.50  34.91  55.97  54.84  55.05    33.49  45.98
+E1_l1_d0      54.84  26.53  29.00  31.28  55.90  52.25  52.46    28.94  43.18
+E1_l1_d0.3    56.17  37.08  36.17  36.32  57.52  55.95  55.93    36.52  47.88
+E2_sel7_d0    55.35  28.16  32.08  33.24  55.85  53.90  53.48    31.16  44.58
+E2_sel7_d0.3  54.97  34.22  35.66  36.21  55.65  52.50  52.97    35.36  46.03
+E2_text0.6    54.85  35.99  34.15  34.09  56.12  55.61  55.70    34.74  46.64
+
+EXPERIMENT 1 (MOSEI, primary, Holm over 8) — effect on P2 in pp
+test dataset measure                                                         contrast       effect [95% CI]          per_seed_pp      p Holm p                evidence
+E1.1   MOSEI      P2                                      lambda1 0.1 vs 0, dropout 0  -3.63 [-5.70, -1.95]  -2.95, -2.08, -5.84 0.0002 0.0016               Supported
+E1.2   MOSEI      P2                                      lambda1 0.3 vs 0, dropout 0  -6.97 [-8.25, -5.92]  -6.29, -8.22, -6.40 0.0002 0.0016               Supported
+E1.3   MOSEI      P2                                        lambda1 1 vs 0, dropout 0 -9.25 [-10.81, -7.78] -7.88, -10.82, -9.05 0.0002 0.0016               Supported
+E1.4   MOSEI      P2                                    lambda1 0.1 vs 0, dropout 0.3  -0.69 [-1.17, -0.26]  -0.67, -0.93, -0.46 0.0036 0.0036 significant, below 1 pp
+E1.5   MOSEI      P2                                    lambda1 0.3 vs 0, dropout 0.3  -1.21 [-1.81, -0.60]  -1.10, -1.68, -0.84 0.0002 0.0016               Supported
+E1.6   MOSEI      P2                                      lambda1 1 vs 0, dropout 0.3  -1.84 [-3.14, -0.69]  -1.40, -3.23, -0.87 0.0008 0.0016               Supported
+E1.7   MOSEI      P2 interaction at lambda1 0.3: (harm with dropout) - (harm without)  +5.76 [+4.83, +6.74]  +5.19, +6.53, +5.56 0.0002 0.0016               Supported
+E1.8   MOSEI      P2   interaction at lambda1 1: (harm with dropout) - (harm without)  +7.41 [+6.24, +8.50]  +6.48, +7.58, +8.18 0.0002 0.0016               Supported
+
+Experiment 1 (MOSEI, secondary: no-text and T+A+V, Holm over 16)
+test dataset measure                                                         contrast         effect [95% CI]            per_seed_pp      p Holm p                  evidence
+E1.1   MOSEI no-text                                      lambda1 0.1 vs 0, dropout 0   -8.98 [-12.88, -5.96]   -7.48, -6.30, -13.16 0.0002 0.0032                 Supported
+E1.2   MOSEI no-text                                      lambda1 0.3 vs 0, dropout 0 -16.14 [-18.96, -13.71] -15.20, -19.07, -14.14 0.0002 0.0032                 Supported
+E1.3   MOSEI no-text                                        lambda1 1 vs 0, dropout 0 -21.85 [-26.24, -18.28] -18.76, -26.66, -20.13 0.0002 0.0032                 Supported
+E1.4   MOSEI no-text                                    lambda1 0.1 vs 0, dropout 0.3    -1.35 [-2.25, -0.50]    -0.70, -1.88, -1.47 0.0028 0.0252                 Supported
+E1.5   MOSEI no-text                                    lambda1 0.3 vs 0, dropout 0.3    -2.33 [-3.42, -1.22]    -1.58, -3.18, -2.23 0.0002 0.0032                 Supported
+E1.6   MOSEI no-text                                      lambda1 1 vs 0, dropout 0.3    -4.03 [-6.47, -2.01]    -2.39, -6.64, -3.07 0.0002 0.0032                 Supported
+E1.7   MOSEI no-text interaction at lambda1 0.3: (harm with dropout) - (harm without) +13.81 [+11.50, +16.14] +13.62, +15.89, +11.91 0.0002 0.0032                 Supported
+E1.8   MOSEI no-text   interaction at lambda1 1: (harm with dropout) - (harm without) +17.81 [+15.40, +20.30] +16.37, +20.02, +17.06 0.0002 0.0032                 Supported
+E1.1   MOSEI   T+A+V                                      lambda1 0.1 vs 0, dropout 0    +0.60 [-0.35, +1.66]    +0.58, +1.45, -0.22 0.2134 1.0000              Inconclusive
+E1.2   MOSEI   T+A+V                                      lambda1 0.3 vs 0, dropout 0    -0.07 [-0.86, +0.72]    +0.24, +0.02, -0.47 0.8425 1.0000 Bounded (CI within ±1 pp)
+E1.3   MOSEI   T+A+V                                        lambda1 1 vs 0, dropout 0    +0.36 [-0.95, +1.68]    +0.35, +1.53, -0.79 0.5631 1.0000              Inconclusive
+E1.4   MOSEI   T+A+V                                    lambda1 0.1 vs 0, dropout 0.3    -0.38 [-1.28, +0.40]    -1.07, -0.29, +0.23 0.3616 1.0000              Inconclusive
+E1.5   MOSEI   T+A+V                                    lambda1 0.3 vs 0, dropout 0.3    -0.12 [-0.88, +0.58]    -0.19, -0.36, +0.19 0.7275 1.0000 Bounded (CI within ±1 pp)
+E1.6   MOSEI   T+A+V                                      lambda1 1 vs 0, dropout 0.3    -0.12 [-1.00, +0.81]    -0.13, -0.67, +0.45 0.7645 1.0000              Inconclusive
+E1.7   MOSEI   T+A+V interaction at lambda1 0.3: (harm with dropout) - (harm without)    -0.05 [-1.13, +0.90]    -0.43, -0.39, +0.66 0.9473 1.0000              Inconclusive
+E1.8   MOSEI   T+A+V   interaction at lambda1 1: (harm with dropout) - (harm without)    -0.48 [-2.36, +1.33]    -0.48, -2.20, +1.24 0.5843 1.0000              Inconclusive
+
+Experiment 1 (MOSI, for comparison, Holm over 8)
+test dataset measure                                                         contrast      effect [95% CI]         per_seed_pp      p Holm p                evidence
+E1.1    MOSI      P2                                      lambda1 0.1 vs 0, dropout 0 +1.13 [+0.29, +2.02] +0.90, +0.78, +1.72 0.0102 0.0612            Inconclusive
+E1.2    MOSI      P2                                      lambda1 0.3 vs 0, dropout 0 +0.28 [-1.25, +2.20] -0.90, +1.21, +0.53 0.7969 1.0000            Inconclusive
+E1.3    MOSI      P2                                        lambda1 1 vs 0, dropout 0 -1.19 [-3.47, +1.39] -3.51, +0.32, -0.37 0.3410 1.0000            Inconclusive
+E1.4    MOSI      P2                                    lambda1 0.1 vs 0, dropout 0.3 +0.78 [+0.21, +1.40] +1.15, +0.29, +0.89 0.0036 0.0288 significant, below 1 pp
+E1.5    MOSI      P2                                    lambda1 0.3 vs 0, dropout 0.3 -0.15 [-3.66, +2.55] +2.49, -3.62, +0.67 0.9735 1.0000            Inconclusive
+E1.6    MOSI      P2                                      lambda1 1 vs 0, dropout 0.3 +1.90 [+0.44, +3.60] +2.53, +0.45, +2.70 0.0070 0.0490               Supported
+E1.7    MOSI      P2 interaction at lambda1 0.3: (harm with dropout) - (harm without) -0.43 [-5.30, +3.35] +3.39, -4.83, +0.14 0.9003 1.0000            Inconclusive
+E1.8    MOSI      P2   interaction at lambda1 1: (harm with dropout) - (harm without) +3.08 [-0.32, +6.40] +6.04, +0.14, +3.07 0.0726 0.3630            Inconclusive
+
+Experiment 1: dose-response table (mean of 3 seeds; F1 and shares in %; representation measures on validation)
+dataset  lambda1  dropout     P2  no_text_F1  T+A+V_F1  neutral_share_no_text  cos_text_audio  cos_text_video  pair_cos_audio  pair_cos_video  eff_rank_audio  eff_rank_video  readout_r_audio  readout_r_video
+  MOSEI      0.0      0.0 49.972      33.917    62.271                 48.227          -0.010          -0.015           0.078           0.084          26.376          13.512            0.169            0.203
+  MOSEI      0.0      0.3 52.815      40.209    62.662                 24.922          -0.016          -0.011           0.080           0.087          28.204          15.020            0.169            0.203
+  MOSEI      0.1      0.0 46.347      24.939    62.874                 72.624           0.891           0.848           0.858           0.786          20.424          18.381            0.169            0.203
+  MOSEI      0.1      0.3 52.126      38.862    62.286                 26.017           0.888           0.868           0.855           0.826          19.342          19.130            0.169            0.203
+  MOSEI      0.3      0.0 43.001      17.782    62.203                 91.085           0.959           0.945           0.956           0.932           6.002          16.281            0.169            0.203
+  MOSEI      0.3      0.3 51.605      37.879    62.541                 26.000           0.962           0.956           0.958           0.950           6.455          11.219            0.169            0.203
+  MOSEI      1.0      0.0 40.723      12.069    62.636                 99.931           0.986           0.983           0.988           0.982           2.009           8.687            0.171            0.203
+  MOSEI      1.0      0.3 50.979      36.175    62.545                 29.639           0.985           0.983           0.984           0.982           2.594           5.755            0.170            0.203
+   MOSI      0.0      0.0 44.370      31.630    53.499                 24.879          -0.065           0.016           0.565           0.196           3.612           8.449            0.187            0.252
+   MOSI      0.0      0.3 45.983      33.488    55.054                 17.509          -0.042           0.020           0.560           0.192           3.614           8.498            0.187            0.252
+   MOSI      0.1      0.0 45.501      34.098    53.090                 12.472           0.680           0.311           0.648           0.271           3.736           8.575            0.187            0.252
+   MOSI      0.1      0.3 46.764      34.875    55.471                 13.832           0.626           0.226           0.613           0.223           3.680           8.570            0.187            0.252
+   MOSI      0.3      0.0 44.650      30.391    54.554                  8.746           0.794           0.510           0.752           0.409           3.938           8.924            0.187            0.252
+   MOSI      0.3      0.3 45.832      35.237    53.574                 10.803           0.718           0.305           0.659           0.250           3.764           8.662            0.187            0.252
+   MOSI      1.0      0.0 43.181      28.938    52.463                 10.042           0.788           0.463           0.724           0.369           3.863           9.041            0.187            0.252
+   MOSI      1.0      0.3 47.878      36.522    55.932                  9.491           0.845           0.599           0.809           0.468           4.124           9.254            0.187            0.252
+  MOSEI association across the 24 models (description only, not a test of mechanism): Spearman(neutral share, no-text F1) = -0.86; Spearman(cosine with text, neutral share) = +0.28
+  MOSI association across the 24 models (description only, not a test of mechanism): Spearman(neutral share, no-text F1) = -0.40; Spearman(cosine with text, neutral share) = -0.34
+
+EXPERIMENT 2 (primary, Holm over 4) — effect on P2 in pp
+test dataset measure                                                                       contrast      effect [95% CI]         per_seed_pp      p Holm p     evidence
+E2.1   MOSEI      P2                                            dropout effect, 1284 training clips +1.61 [+0.71, +2.66] +2.74, +0.97, +1.12 0.0002 0.0008    Supported
+E2.2   MOSEI      P2 dropout effect with the full training set minus dropout effect with 1284 clips +1.23 [-0.02, +2.36] +1.48, +0.05, +2.18 0.0530 0.1590 Inconclusive
+E2.3    MOSI      P2                         dropout effect, epoch chosen on mean of 7 combinations +1.44 [-1.21, +4.33] +0.21, +4.56, -0.43 0.3276 0.3276 Inconclusive
+E2.4    MOSI      P2                               text dropout 0.6 (audio/video 0.3) vs no dropout +2.27 [-0.12, +4.34] +4.05, +2.06, +0.72 0.0580 0.1590 Inconclusive
+
+Experiment 2 (secondary, Holm over 3)
+ test dataset measure                                               contrast      effect [95% CI]         per_seed_pp      p Holm p     evidence
+E2.s1   MOSEI      P2                    dropout effect, 4082 training clips +2.01 [+0.53, +3.62] +3.74, +0.51, +1.78 0.0042 0.0084    Supported
+E2.s2   MOSEI      P2 dropout effect, epoch chosen on mean of 7 combinations +2.27 [+1.21, +3.26] +3.01, +1.25, +2.56 0.0002 0.0006    Supported
+E2.s3    MOSI      P2          text dropout 0.6 vs dropout 0.3 on all inputs +0.66 [-2.72, +3.66] +3.33, -2.56, +1.21 0.6421 0.6421 Inconclusive
+
+Reference: dropout effect with full training data (= Notebook 8 C03; no Holm here)
+dataset measure                                         contrast      effect [95% CI]         per_seed_pp      p Holm p
+  MOSEI      P2 dropout effect, full training (= Notebook 8 C03) +2.84 [+1.17, +4.33] +4.21, +1.02, +3.30 0.0006      -
+   MOSI      P2 dropout effect, full training (= Notebook 8 C03) +1.61 [-1.03, +4.74] +0.72, +4.61, -0.49 0.2688      -
+
+Text-free training clips per epoch (mean over epochs and seeds):
+                       train_clips  text_free_clips_per_epoch
+dataset run                                                  
+MOSEI   E1_l0_d0.3         16326.0                     4745.0
+        E2_n1284_d0.3       1284.0                      377.0
+        E2_n4082_d0.3       4082.0                     1183.0
+MOSI    E1_l0_d0.3          1284.0                      376.0
+        E2_text0.6          1284.0                      745.0
+
+POWER CHECK. MOSEI full-data dropout effect = +2.84 pp; MOSI bootstrap SD = 1.46 pp.
+  (i) Normal approximation: chance that MOSI's test set gives p < .05 if the true effect were +2.84 pp: 49 %
+  (ii) MOSEI test set cut to MOSI's size:
+                 draws  median_videos  median_clips  median_ci_width_pp  share_detected
+subset                                                                                 
+31 videos          500           31.0         210.0               6.235           0.296
+about 686 clips    500           99.0         690.0               4.274           0.774
+
+PRE-SPECIFIED READINGS
+  alignment_causes_loss   : Supported: the alignment loss lowers P2 at lambda1 0.3 and 1.0 (lambda1 is set by us, so this is a causal effect in this setting)
+  dose_response           : Yes: the effect grows with lambda1 (point estimates)
+  dropout_reduces_harm    : Supported (dropout makes the alignment loss less harmful)
+  training_size           : Does not explain it: on MOSEI, dropout still helps with MOSI-sized training data (E2.1 Supported)
+  selection_rule          : Not supported (Inconclusive)
+  text_free_exposure      : Not supported (Inconclusive)
+  test_size               : A MOSI-sized test set (31 videos) detects the MOSEI effect in 30 % of draws (under-powered)
+
+Saved in /content/drive/MyDrive/emofar_results/v12_causes: per_seed_all_conditions.csv, E1_*.csv, E2_*.csv, dropout_full_data.csv, power_check_*.csv, READINGS.json
+Send back: this notebook with its outputs (File > Download > .ipynb) and the folder v12_causes/*.csv and READINGS.json.

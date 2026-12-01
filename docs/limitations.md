@@ -39,8 +39,8 @@ Generated from Notebook 11 table `L01_limitations_negatives_unresolved` (final r
 
 ## Open questions
 
-- Does the modality-dropout effect replicate beyond MOSEI? (MOSI: same direction, not confirmed.)
-- Does Eq. 15 cause the neutral-heavy output without text? (Needs a λ₁ sweep with retraining; not run.)
+- Does the modality-dropout effect replicate beyond MOSEI? (MOSI: same direction, not confirmed. NB12: training size, epoch selection and text-free exposure do not explain this; a test set of MOSI's size is under-powered for an effect of this size. A larger replication set is still needed.)
+- Eq. 15 and the neutral-heavy output without text: NB12 varied λ₁ and modality dropout by retraining. The harm is causal and dose-dependent and largely removed by dropout; that it passes through the neutral predictions is an association (the pathway was not manipulated). Tested on one architecture (RMSR adaptation) with three seeds.
 - Does ECCM help on genuinely code-mixed review text? (Not tested.)
 - Do photos help when the review text is very short or ambiguous? (Not tested.)
 - How much does the head re-fit result overlap with published work (e.g. SCBC)? Publication details and method must be verified before any claim.

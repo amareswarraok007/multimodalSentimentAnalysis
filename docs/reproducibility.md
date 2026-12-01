@@ -59,6 +59,7 @@ and collected by NB11 in `records/all_run_configs_verbatim.json` and table `R03_
 - CPU thread count changes the last digits: the NB07 sandbox preview (2 threads) and the official run (4 threads)
   gave identical verdicts but slightly different numbers. Use 4 threads to match.
 - NB11 is deterministic in practice: a second complete run printed identical tables (the output files were not compared byte by byte).
+- NB12 ran on a different processor (AMD EPYC 7B12; NB08: Intel Xeon) with the same software versions. Its retrained M2, A0 and A2 differ from the NB08 weights by at most 2·10⁻⁶, v2's own `train()` gives the same weights as NB12's trainer, and the shared configurations reproduce NB08's macro-F1 values and intervals exactly.
 
 ## Integrity checks performed by NB11 (final run)
 
