@@ -72,15 +72,3 @@ other paths, change the path constants in the first code cell of each notebook.
 - An older Eq. 15 check folder (`eq15_check1_before…`) exists in the results Drive; only `v8_ablations/eq15_check` is used.
 - Amazon and text-dataset prediction files store no sample identifiers; their order relies on saved row order and exact
   score recomputation (see `docs/limitations.md`).
-
-## AI assistance
-
-The notebook code in this repository was written with the help of an AI assistant (Claude, Anthropic). Every notebook
-was run on Google Colab and its outputs were checked; all reported numbers come from the saved outputs of those runs.
-
-## Citation
-
-Kothapalli, A. R., Prasad, M. K. S. (2026). *Multimodal Sentiment Analysis: An Empirical Investigation of Fusion,
-Robustness and Efficiency*. DSC 501 CEDS course project, SRM University-AP.
-
-Please also cite the base paper above and the datasets as listed in `references/references.bib`.
